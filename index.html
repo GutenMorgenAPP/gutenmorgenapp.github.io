@@ -131,6 +131,17 @@ footer nav{all:unset;display:flex;flex-wrap:wrap;gap:8px 18px}
 footer a{color:var(--soft)}
 footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 6.36: Bild mit Sebastian statt Geräte, Galerie aus den App-Store-Bildern */
+.ich{justify-self:center;align-self:center;width:min(640px,100%);margin:0}
+.ich.frei{align-self:end;width:min(500px,100%);position:relative;margin-bottom:-72px}
+.ich.frei img{border-radius:0;box-shadow:none;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 99%);mask-image:linear-gradient(180deg,#000 76%,transparent 99%)}
+.ich.frei figcaption{position:absolute;left:0;right:0;bottom:84px;text-align:center;font-size:14px;color:rgba(28,28,30,.7)}
+@media (max-width:820px){.ich.frei{width:min(380px,92%);margin-bottom:-48px}.ich.frei figcaption{bottom:56px}}
+@media (prefers-color-scheme:dark){.ich.frei img{-webkit-mask-image:none;mask-image:none}.ich.frei figcaption{color:rgba(255,255,255,.72)}}
+.ich img{width:100%;height:auto;border-radius:28px;box-shadow:0 24px 60px rgba(10,20,60,.28);-webkit-user-drag:none;user-select:none}
+@media (max-width:820px){.ich{width:min(420px,100%)}}
+.gallery.bilder636 img{border-radius:26px;box-shadow:var(--shadow)}
 </style>
 </head>
 <body>
@@ -189,10 +200,12 @@ footer a:hover{color:var(--text)}
       <div class="pills"><span>Kostenlos</span><span>Ohne Werbung</span><span>Ohne Konto</span></div>
       <a class="privat" href="#daten"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Alles bleibt auf deinem iPhone.</b> Kein Server, kein Tracking – was du machst, weiß nur dein iPhone. <u>Mehr dazu</u></span></a>
     </div>
-    <div class="devices">
-      <div class="bezel duo"><img src="bilder/duo-morgen.jpg?v=20261210" width="1040" height="732" alt="Die App auf dem aufgeklappten iPhone Duo: Tagesband, Wetter, Fokus und Kleidung auf einen Blick" draggable="false"></div>
-      <div class="bezel phone"><img src="bilder/01-morgen.jpg?v=20261210" width="640" height="1391" alt="Startbildschirm der App am Morgen: Begrüßung, Heute auf einen Blick, Wetter, Fokus und Tipps" draggable="false"></div>
-    </div>
+    <figure class="ich frei">
+      <picture><source media="(prefers-color-scheme:dark)" srcset="bilder/ich-636-dunkel.webp?v=20261211">
+      <img src="bilder/ich-636.webp?v=20261211" width="1000" height="1377" alt="Sebastian Wedell, Entwickler der App aus Niedersachsen, mit Guten Morgen auf dem iPhone" draggable="false"></picture>
+      <figcaption>Sebastian Wedell, Entwickler aus Niedersachsen</figcaption>
+    </figure>
+  
   </div>
 </header>
 
@@ -242,18 +255,18 @@ footer a:hover{color:var(--text)}
     <p class="eyebrow">Bilder</p>
     <h2>Ruhig. Klar. Freundlich.</h2>
     <p class="intro">Schlichte Kacheln im Glas-Design von iOS, klare Symbole und viel Luft. Morgens hell, abends gern dunkel.</p>
-    <div class="gallery" tabindex="0" aria-label="Bildschirmfotos der App, zum Wischen">
-      <figure><div class="shot"><img src="bilder/01-morgen.jpg?v=20261210" width="640" height="1391" draggable="false" alt="Morgenansicht mit Wetter, Fokus und Tipps"></div><figcaption><b>Morgens</b>Alles Wichtige oben, ohne Scrollen</figcaption></figure>
-      <figure><div class="shot"><img src="bilder/wochenende.jpg?v=20261210" width="640" height="1391" draggable="false" alt="Countdown-Kachel: wie weit es noch bis zum Wochenende ist, dazu Tageslicht und freie Tage"></div><figcaption><b>Wochenende</b>Wie weit es noch ist</figcaption></figure>
-      <figure><div class="shot"><img src="bilder/03-wissen-und-zitat.jpg?v=20261210" width="640" height="1391" draggable="false" alt="Saison mit Grünkohl, Wissen zum Tag, Wort des Tages und Zitat des Tages"></div><figcaption><b>Saison, Wissen, Zitat</b>Was gerade reif ist, und ein kluger Gedanke</figcaption></figure>
-      <figure><div class="shot"><img src="bilder/04-zum-schmunzeln.jpg?v=20261210" width="640" height="1391" draggable="false" alt="Gute Zahlen zum Staunen, Wirklich passiert und das Morgenrätsel"></div><figcaption><b>Staunen und Schmunzeln</b>Gute Zahlen, Wahres, ein Rätsel</figcaption></figure>
-      <figure><div class="shot"><img src="bilder/05-abend.jpg?v=20261210" width="640" height="1391" draggable="false" alt="„Dein Abend“ an einem Sonntag: Abendhimmel mit Sternen, Wochenrückblick mit goldenen Säulen für die Schritte und Häkchen für das Wetter"></div><figcaption><b>Abends</b>Dein Tag unter Sternen</figcaption></figure>
-      <figure><div class="shot"><img src="bilder/07-kaelte-hitze.jpg?v=20261210" width="640" height="1391" draggable="false" alt="Kälte und Hitze heute: der kälteste und der heißeste Ort der Erde auf einer Weltkarte aus Glas"></div><figcaption><b>Kälte &amp; Hitze</b>Wo die Welt friert und glüht</figcaption></figure>
-      <figure><div class="shot"><img src="bilder/08-deine-woche.jpg?v=20261210" width="640" height="1391" draggable="false" alt="Kalender mit der Woche als Glasleiste, jeder Tag eine Spalte mit seinen Terminen"></div><figcaption><b>Deine Woche</b>Klar wie Glas</figcaption></figure>
-      <figure><div class="shot"><img src="bilder/06-morgen-dunkel.jpg?v=20261210" width="640" height="1391" draggable="false" alt="Morgenansicht im dunklen Erscheinungsbild"></div><figcaption><b>Dunkel</b>Angenehm für frühe Augen</figcaption></figure>
-      <figure class="wide"><div class="shot"><img src="bilder/duo-abend.jpg?v=20261210" width="1040" height="732" draggable="false" alt="„Dein Abend“ auf dem aufgeklappten iPhone Duo: links der Wochenrückblick unter Sternen, rechts die neue Woche" style="aspect-ratio:1040/732"></div><figcaption><b>iPhone Duo</b>Aufgeklappt mehr auf einen Blick</figcaption></figure>
+    <div class="gallery bilder636" tabindex="0" aria-label="Bilder der App, zum Wischen">
+      <figure><img src="bilder/as-02.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Dein Tag auf einen Blick: Heute auf einen Blick mit Tagesband, Wetter und Kleidung"></figure>
+      <figure><img src="bilder/as-03.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Rechtzeitig los, ganz entspannt: Termin mit Fahrzeit und Weg"></figure>
+      <figure><img src="bilder/as-04.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Dein Abend unter Sternen: Rückblick auf den Tag mit Sternenhimmel"></figure>
+      <figure><img src="bilder/as-05.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Wo die Welt friert und glüht: der kälteste und der heißeste Ort der Erde"></figure>
+      <figure><img src="bilder/as-06.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Deine Woche, klar wie Glas: jeder Tag eine Spalte mit seinen Terminen"></figure>
+      <figure><img src="bilder/as-07.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Jeden Morgen etwas Neues: Wissen, Wort und Zitat des Tages"></figure>
+      <figure><img src="bilder/as-08.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Privat bleibt privat: kein Konto, keine Werbung, kein Tracking"></figure>
+      <figure><img src="bilder/as-09.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Zum Schmunzeln und Knobeln: Morgenrätsel und Gute Zahlen"></figure>
+      <figure><img src="bilder/as-10.jpg?v=20261211" width="640" height="1391" draggable="false" alt="Die beste Zeit für die Runde: der Hundespaziergang mit Tipps"></figure>
     </div>
-    <p class="hint"><svg class="i"><use href="#i-swipe"/></svg>Zum Weiterblättern wischen. Echte Bildschirmfotos mit Beispieldaten – die Inhalte wechseln jeden Tag.</p>
+    <p class="hint"><svg class="i"><use href="#i-swipe"/></svg>Zum Weiterblättern wischen. Echte Bildschirmfotos mit Beispieldaten, die Inhalte wechseln jeden Tag.</p>
   </div>
 </section>
 
