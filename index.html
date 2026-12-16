@@ -94,18 +94,6 @@ h2{font-size:clamp(30px,4.2vw,42px);line-height:1.1;letter-spacing:-.015em;font-
 .tile p{color:var(--soft);font-size:16px}
 .c-blue{color:var(--blue)}.c-gold{color:var(--gold)}.c-green{color:var(--green)}.c-purple{color:var(--purple)}.c-steel{color:var(--steel)}.c-rose{color:var(--rose)}.c-teal{color:var(--teal)}
 
-/* Bildergalerie zum Wischen */
-.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 24px;margin:0 -20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.gallery::-webkit-scrollbar{display:none}
-.gallery figure{scroll-snap-align:center;flex:0 0 min(250px,68vw)}
-.gallery figure.wide{flex-basis:min(600px,88vw)}
-.gallery figure.wide img{border-radius:24px}
-.gallery .shot{border-radius:34px;padding:7px;background:linear-gradient(145deg,#3a3a3f,#111);box-shadow:var(--shadow)}
-.gallery img{border-radius:28px;width:100%;height:auto;aspect-ratio:640/1391;-webkit-user-drag:none;user-select:none}
-.gallery figcaption{margin-top:12px;font-size:15px;color:var(--soft);text-align:center}
-.gallery figcaption b{display:block;color:var(--text);font-weight:600}
-.hint{font-size:14px;color:var(--soft);display:flex;align-items:center;gap:6px}
-
 /* Versprechen */
 .promise{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .promise .tile{text-align:center}
@@ -132,7 +120,7 @@ footer a{color:var(--soft)}
 footer a:hover{color:var(--text)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* 6.36: Bild mit Sebastian statt Geräte, Galerie aus den App-Store-Bildern */
+/* 6.36: Bild mit Sebastian statt Geräte */
 .ich{justify-self:center;align-self:center;width:min(640px,100%);margin:0}
 .ich.frei{align-self:end;width:min(500px,100%);position:relative;margin-bottom:-8px}
 .ich.frei img{border-radius:0;box-shadow:none}
@@ -142,7 +130,27 @@ footer a:hover{color:var(--text)}
 @media (prefers-color-scheme:dark){.ich.frei figcaption span{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}}
 .ich img{width:100%;height:auto;border-radius:28px;box-shadow:0 24px 60px rgba(10,20,60,.28);-webkit-user-drag:none;user-select:none}
 @media (max-width:820px){.ich{width:min(420px,100%)}}
-.gallery.bilder636 img{border-radius:26px;box-shadow:var(--shadow)}
+
+/* 6.38: Kachelwand – echte Kacheln aus der App */
+.wand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;align-items:start}
+.wand .col{display:flex;flex-direction:column;gap:44px}
+.k{margin:0}
+.k figcaption{font-size:15px;line-height:1.45;color:var(--soft);margin:0 4px 14px}
+.k .lbl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.01em;margin-bottom:4px}
+.k .lbl svg{width:16px;height:16px}
+.k b{display:block;color:var(--text);font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin-bottom:3px}
+.k img{width:100%;height:auto;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 1px 1px rgba(20,30,60,.05)) drop-shadow(0 12px 28px rgba(30,40,80,.10))}
+@media (prefers-color-scheme:dark){.k img{filter:none}}
+@media (max-width:900px){.wand{grid-template-columns:minmax(0,480px);justify-content:center}.wand .col+.col{margin-top:44px}}
+.mehr-t{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:64px 0 16px}
+.mehr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;margin-bottom:28px}
+.mehr div{display:flex;gap:10px;align-items:flex-start}
+.mehr svg{width:22px;height:22px;margin-top:2px}
+.mehr p{font-size:15px;line-height:1.45;color:var(--soft)}
+.mehr p b{display:block;color:var(--text);font-weight:600;font-size:16px}
+@media (max-width:900px){.mehr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.mehr{grid-template-columns:1fr}}
+.hint{font-size:14px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -170,7 +178,7 @@ footer a:hover{color:var(--text)}
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
     <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1M6 2v2"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.5 3.3-1.7 5.2H9.2l-1.7-5.2zM12 2v5M21.5 9.5l-5 .8M17.9 20.1l-3.1-4.6M6.1 20.1l3.1-4.6M2.5 9.5l5 .8"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M18 8l4 4-4 4M2 12h20"/></symbol>
     <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
   </defs>
@@ -181,7 +189,6 @@ footer a:hover{color:var(--text)}
     <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Guten Morgen <span class="sub">– Dein Briefing</span></span></a>
     <ul>
       <li><a href="#funktionen">Funktionen</a></li>
-      <li><a href="#bilder">Bilder</a></li>
       <li><a href="#daten">Deine Daten</a></li>
       <li><a href="#fragen">Fragen</a></li>
       <li><a href="#kontakt">Kontakt</a></li>
@@ -227,46 +234,15 @@ footer a:hover{color:var(--text)}
   <div class="wrap">
     <p class="eyebrow">Funktionen</p>
     <h2>Was die App kann.</h2>
-    <p class="intro">Alles ist von Anfang an da – du entscheidest, was du siehst. Lange auf eine Kachel drücken, um sie auszublenden oder zu verschieben.</p>
-    <div class="grid">
-      <div class="tile"><div class="lbl c-blue"><svg class="i"><use href="#i-cloudsun"/></svg>Wetter, das mitdenkt</div><p>Wetter für deinen Ort aus drei Wetterdiensten, ein freundlicher Wettertipp und ein Kleidungstipp, der zum Tag passt. In Deutschland zeigt dir das Regen-Band, wann es in den nächsten zwei Stunden regnet. Sind sich die Wettermodelle beim Regen uneinig, sagt dir die App auch das. Vor dem Wochenende siehst du auf einem Band für Samstag und Sonntag, welcher Tag der schönere wird.</p></div>
-      <div class="tile"><div class="lbl c-rose"><svg class="i"><use href="#i-cal"/></svg>Dein Tag und deine Woche</div><p>Termine aus dem iPhone-Kalender, die mitdenken: Regen zur Terminzeit, wann du losfahren musst, mit dem Auto, dem Fahrrad oder zu Fuß, und wo du Luft hast. Die Woche liegt als Glasleiste darunter, auch als Widget mit dem Wetter für jeden Tag. „Gleich geht’s los“ meldet sich rechtzeitig vor der Abfahrt – dazu Geburtstage aus den Kontakten. Auf Wunsch getrennt nach privat und beruflich.</p></div>
-      <div class="tile"><div class="lbl c-purple"><svg class="i"><use href="#i-text"/></svg>Heute auf einen Blick</div><p>Ein Satz, der Wetter und Termine zusammenbringt, und darunter das Tagesband: Sonne, Wolken, Regen und deine Termine auf einer Linie, an trüben Tagen auch dein bestes Fenster. Nachmittags kompakt, ab 19 Uhr an derselben Stelle „Morgen auf einen Blick“ mit dem Band für morgen.</p></div>
-      <div class="tile"><div class="lbl c-purple"><svg class="i"><use href="#i-moon"/></svg>Dein Abend unter Sternen</div><p>Ab 19 Uhr ein Blick zurück auf deinen Tag, nach Sonnenuntergang unter einem zarten Abendhimmel mit einem Band aus Sternen, das ganz langsam weiterzieht. Sonntags „Deine Woche im Rückblick“ mit goldenen Säulen für deine Schritte und einem Häkchen an jedem Tag, an dem das Wetter wie vorhergesagt kam.</p></div>
-      <div class="tile"><div class="lbl c-blue"><svg class="i"><use href="#i-globe"/></svg>Kälte &amp; Hitze heute</div><p>Wo friert die Welt gerade, wo glüht sie? Jeden Tag der kälteste und der heißeste Ort der Erde, auf einer Weltkarte aus Glas.</p></div>
-      <div class="tile"><div class="lbl c-steel"><svg class="i"><use href="#i-hourglass"/></svg>Countdowns und Tageslicht</div><p>Wie weit es bis zum Wochenende ist, darunter jedes Wochenende des Jahres als goldenes Licht, Feiertage und Ferien für dein Bundesland oder deinen Kanton – in Deutschland, Österreich und der Schweiz – und das Tageslicht mit deinem Lichtjahr.</p></div>
-      <div class="tile"><div class="lbl c-gold"><svg class="i"><use href="#i-sprout"/></svg>Saison und Natur</div><p>Was gerade reif ist, mit eigenem Symbol für jede Sorte, dazu Natur, Garten und Kochideen.</p></div>
-      <div class="tile"><div class="lbl c-teal"><svg class="i"><use href="#i-bulb"/></svg>Wissen und Zitat</div><p>Wissen passend zu Jahreszeit und Wetter, ein Zitat mit kurzer Info, wer es gesagt hat, und „Heute vor … Jahren“.</p></div>
-      <div class="tile"><div class="lbl c-green"><svg class="i"><use href="#i-sun"/></svg>Gute Nachrichten</div><p>Bis zu drei erfreuliche Meldungen am Tag, etwa von der Tagesschau, der NASA oder Our World in Data. Auf Deutsch und vorher sorgfältig geprüft.</p></div>
-      <div class="tile"><div class="lbl c-steel"><svg class="i"><use href="#i-bulb"/></svg>Gute Zahlen</div><p>Jeden Tag eine Zahl zum Staunen und eine erfreuliche Zahl aus der amtlichen Statistik, jeweils mit Quelle. Sonntags wird die Zahl zum Staunen zur Frage „Schätz mal“.</p></div>
-      <div class="tile"><div class="lbl c-gold"><svg class="i"><use href="#i-smile"/></svg>Rätsel am Morgen</div><p>„Rate mal“ oder der Sonnenweg, ein Wegrätsel in vier Stufen, dazu „Schon gewusst?“ mit kleinen Überraschungen.</p></div>
-      <div class="tile"><div class="lbl c-gold"><svg class="i"><use href="#i-smile"/></svg>Zum Schmunzeln</div><p>Wahre, im Netz nachgeprüfte Geschichten oder ein Witz. Sonntags eine längere Geschichte und das Wochenhoroskop mit Augenzwinkern.</p></div>
-      <div class="tile"><div class="lbl c-purple"><svg class="i"><use href="#i-music"/></svg>Weißt du noch?</div><p>Erinnerungen von den 70ern bis in die 2010er, vom Zauberwürfel bis zum Klapphandy, dazu Kult-Werbung, Serien und Filme von damals und der Ohrwurm der Woche. Mit deinem Geburtstag kommt das meiste aus deiner Jugend.</p></div>
-      <div class="tile"><div class="lbl c-purple"><svg class="i"><use href="#i-pin"/></svg>Was ist los am Wochenende?</div><p>Ab Freitagmittag Ausflugsideen aus deiner Umgebung – eine in der Nähe, eine weiter weg, im Advent ein Weihnachtsmarkt. Mit Route und zum Weiterschicken.</p></div>
-      <div class="tile"><div class="lbl c-rose"><svg class="i"><use href="#i-gift"/></svg>Advent und Geburtstag</div><p>Im Dezember jeden Morgen ein Türchen mit einer kleinen Wintergeschichte und einer Vorlesegeschichte für Kinder. Geburtstage aus deinen Kontakten – „Gratulieren“ öffnet WhatsApp oder Nachrichten. <a href="https://apps.apple.com/de/app/id6837966216?eventid=6839296474">Zum Adventskalender im App Store ›</a></p></div>
-      <div class="tile"><div class="lbl c-blue"><svg class="i"><use href="#i-share"/></svg>Merken, reagieren, teilen</div><p>Ein Herz für deine Lieblinge, „Hab gelacht“ oder „Neu für mich“ mit einem Tipp – und schöne Fundstücke als Bildkarte teilen.</p></div>
-      <div class="tile"><div class="lbl c-blue"><svg class="i"><use href="#i-palette"/></svg>So, wie du es magst</div><p>Hell, dunkel oder wie das iPhone, ein zarter Himmel als Hintergrund, Widgets, Morgen-Mitteilung und Siri.</p></div>
+    <p class="intro">Echte Kacheln aus der App. Alles ist von Anfang an da – du entscheidest, was du siehst.</p>
+    <div class="wand">
+      <div class="col"><figure class="k"><figcaption><span class="lbl c-purple"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Heute auf einen Blick</span><b>Dein Tag in einem Satz.</b>Wetter und Termine zusammengebracht, darunter das Tagesband mit Sonne, Regen und deinen Terminen.</figcaption><img src="bilder/k-blick.webp?v=20261216" width="900" height="494" loading="lazy" decoding="async" draggable="false" alt="Kachel Heute auf einen Blick mit Satz zum Tag und Tagesband"></figure><figure class="k"><figcaption><span class="lbl c-blue"><svg class="i" aria-hidden="true"><use href="#i-cloudsun"/></svg>Wetter, das mitdenkt</span><b>Was du anziehst – und wann die Hunderunde am schönsten ist.</b>Gefühlte Temperatur, Kleidungstipp und die beste Zeit für draußen.</figcaption><img src="bilder/k-wetter.webp?v=20261216" width="900" height="962" loading="lazy" decoding="async" draggable="false" alt="Kachel Wetter und Kleidung mit gefühlter Temperatur, Jacke, Schirm und Hunderunde"></figure><figure class="k"><figcaption><span class="lbl c-purple"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Hell oder dunkel</span><b>Abends gern dunkel.</b>Hell, dunkel oder wie das iPhone – ab 19 Uhr zeigt die App „Morgen auf einen Blick“.</figcaption><img src="bilder/k-dunkel.webp?v=20261216" width="900" height="445" loading="lazy" decoding="async" draggable="false" alt="Heute auf einen Blick im dunklen Erscheinungsbild"></figure><figure class="k"><figcaption><span class="lbl c-gold"><svg class="i" aria-hidden="true"><use href="#i-smile"/></svg>Zum Schmunzeln</span><b>Ein Lächeln zum Kaffee.</b>Wahre, nachgeprüfte Geschichten oder ein Witz.</figcaption><img src="bilder/k-schmunzeln.webp?v=20261216" width="900" height="268" loading="lazy" decoding="async" draggable="false" alt="Kachel Zum Schmunzeln mit einem Witz"></figure></div>
+      <div class="col"><figure class="k"><figcaption><span class="lbl c-green"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg>Fußball</span><b>Dein Verein live dabei.</b>Spielstand, Torschützen und Tabelle auf einem Spielfeld aus Glas.</figcaption><img src="bilder/k-fussball.webp?v=20261216" width="900" height="1113" loading="lazy" decoding="async" draggable="false" alt="Fußball-Kachel mit Spielfeld, Live-Stand, Torschützen und Tabelle"></figure><figure class="k"><figcaption><span class="lbl c-rose"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg>Weißt du noch?</span><b>Kult von damals.</b>Werbespots, Serien und Hits von früher – und wie alt du damals warst.</figcaption><img src="bilder/k-weisstdunoch.webp?v=20261216" width="900" height="718" loading="lazy" decoding="async" draggable="false" alt="Kachel Weißt du noch? mit einem Werbespot von 1985"></figure><figure class="k"><figcaption><span class="lbl c-steel"><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg>Countdowns und Tageslicht</span><b>Bald ist Wochenende.</b>Wie weit es bis zum Wochenende ist, dazu dein Tageslicht übers Jahr.</figcaption><img src="bilder/k-countdowns.webp?v=20261216" width="900" height="839" loading="lazy" decoding="async" draggable="false" alt="Kacheln Wochenende und Tageslicht"></figure></div>
+      <div class="col"><figure class="k"><figcaption><span class="lbl c-rose"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Dein Tag und deine Woche</span><b>Termine, die mitdenken.</b>Aus dem iPhone-Kalender, die Woche als Glasleiste darunter.</figcaption><img src="bilder/k-woche.webp?v=20261216" width="900" height="809" loading="lazy" decoding="async" draggable="false" alt="Kalender-Kachel mit Termin und Wochenleiste"></figure><figure class="k"><figcaption><span class="lbl c-blue"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Kälte &amp; Hitze heute</span><b>Wo friert die Welt, wo glüht sie?</b>Jeden Tag der kälteste und der heißeste Ort der Erde, auf einer Weltkarte aus Glas.</figcaption><img src="bilder/k-erde.webp?v=20261216" width="900" height="643" loading="lazy" decoding="async" draggable="false" alt="Kachel Kälte und Hitze heute mit Weltkarte"></figure><figure class="k"><figcaption><span class="lbl c-gold"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Morgenrätsel</span><b>Jeden Morgen neu zum Mitraten.</b>Rate mal, Sonnenweg oder Stadt, Land, Fluss.</figcaption><img src="bilder/k-ratemal.webp?v=20261216" width="900" height="452" loading="lazy" decoding="async" draggable="false" alt="Morgenrätsel Rate mal mit Buchstaben"></figure><figure class="k"><figcaption><span class="lbl c-purple"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Wort des Tages</span><b>Klüger in zehn Sekunden.</b>Jeden Tag ein kurioses Wort mit Erklärung.</figcaption><img src="bilder/k-wort.webp?v=20261216" width="900" height="432" loading="lazy" decoding="async" draggable="false" alt="Kachel Wort des Tages"></figure></div>
     </div>
-  </div>
-</section>
-
-<section id="bilder" style="padding-top:20px">
-  <div class="wrap">
-    <p class="eyebrow">Bilder</p>
-    <h2>Ruhig. Klar. Freundlich.</h2>
-    <p class="intro">Schlichte Kacheln im Glas-Design von iOS, klare Symbole und viel Luft. Morgens hell, abends gern dunkel.</p>
-    <div class="gallery bilder636" tabindex="0" aria-label="Bilder der App, zum Wischen">
-      <figure><img src="bilder/as-02.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Dein Tag auf einen Blick: Heute auf einen Blick mit Tagesband, Wetter und Kleidung"></figure>
-      <figure><img src="bilder/as-03.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Dein Verein live dabei: Spielfeld aus Glas mit Live-Stand und Torschützen"></figure>
-      <figure><img src="bilder/as-04.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Hunderunde zur schönsten Zeit: die beste Zeit für den Spaziergang mit dem Foto des Hundes"></figure>
-      <figure><img src="bilder/as-05.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Rate mal, jeden Morgen neu: das Morgenrätsel mit Buchstaben"></figure>
-      <figure><img src="bilder/as-06.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Weißt du noch? Kult von damals: Serien, Songs und Werbespots von früher"></figure>
-      <figure><img src="bilder/as-07.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Rechtzeitig los, ganz entspannt: Termin mit Fahrzeit und Weg"></figure>
-      <figure><img src="bilder/as-08.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Dein Abend unter Sternen: Rückblick auf den Tag mit Sternenhimmel"></figure>
-      <figure><img src="bilder/as-09.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Jeden Morgen etwas Neues: Wissen, Wort und Zitat des Tages"></figure>
-      <figure><img src="bilder/as-10.jpg?v=20261212" width="640" height="1391" draggable="false" alt="Privat bleibt privat: kein Konto, keine Werbung, kein Tracking"></figure>
-    </div>
-    <p class="hint"><svg class="i"><use href="#i-swipe"/></svg>Zum Weiterblättern wischen. Echte Bildschirmfotos mit Beispieldaten, die Inhalte wechseln jeden Tag.</p>
+    <h3 class="mehr-t">Und außerdem</h3>
+    <div class="mehr"><div><svg class="i c-green" aria-hidden="true"><use href="#i-sun"/></svg><p><b>Gute Nachrichten</b>Bis zu drei erfreuliche Meldungen am Tag, sorgfältig geprüft.</p></div><div><svg class="i c-steel" aria-hidden="true"><use href="#i-bulb"/></svg><p><b>Gute Zahlen</b>Eine Zahl zum Staunen und eine erfreuliche aus der amtlichen Statistik.</p></div><div><svg class="i c-gold" aria-hidden="true"><use href="#i-sprout"/></svg><p><b>Saison und Natur</b>Was gerade reif ist, dazu Natur, Garten und Kochideen.</p></div><div><svg class="i c-teal" aria-hidden="true"><use href="#i-quote"/></svg><p><b>Wissen und Zitat</b>Wissen zur Jahreszeit, ein Zitat und „Heute vor … Jahren“.</p></div><div><svg class="i c-purple" aria-hidden="true"><use href="#i-moon"/></svg><p><b>Dein Abend unter Sternen</b>Ab 19 Uhr ein Blick zurück, sonntags deine Woche im Rückblick.</p></div><div><svg class="i c-purple" aria-hidden="true"><use href="#i-pin"/></svg><p><b>Was ist los am Wochenende?</b>Ab Freitagmittag Ausflugsideen aus deiner Umgebung.</p></div><div><svg class="i c-rose" aria-hidden="true"><use href="#i-gift"/></svg><p><b>Advent und Geburtstag</b>Ein Türchen an jedem Dezembermorgen, Geburtstage aus deinen Kontakten. <a href="https://apps.apple.com/de/app/id6837966216?eventid=6839296474">Adventskalender&nbsp;›</a></p></div><div><svg class="i c-blue" aria-hidden="true"><use href="#i-palette"/></svg><p><b>So, wie du es magst</b>Widgets, Morgen-Mitteilung und Siri – und jede Kachel ein- oder ausblendbar.</p></div></div>
+    <p class="hint">Echte Bildschirmfotos mit Beispieldaten – die Inhalte wechseln jeden Tag.</p>
   </div>
 </section>
 
