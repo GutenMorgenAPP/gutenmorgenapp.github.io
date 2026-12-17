@@ -8,149 +8,152 @@
 <meta name="description" content="Die iPhone-App für einen guten Start in den Tag: Wetter, Termine, ein kluger Gedanke und gute Nachrichten auf einen Blick. Kostenlos, ohne Werbung, ohne Konto. Jetzt im App Store.">
 <meta name="theme-color" content="#2F5FC8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#060B1E" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <meta name="copyright" content="© 2026 Sebastian Wedell">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232F5FC8'/%3E%3Cstop offset='1' stop-color='%23FFC891'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1024' height='1024' rx='230' fill='url(%23g)'/%3E%3Cpath d='M362 560A150 150 0 0 1 662 560Z' fill='%23FFB23A'/%3E%3Cpath d='M290 560H734V640C734 760 650 840 512 840S290 760 290 640Z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#F2F2F7; --card:rgba(255,255,255,.78); --card-solid:#fff; --text:#1C1C1E; --soft:#6E6E73; --line:rgba(60,60,67,.12);
-  --blue:#2F5FC8; --gold:#C98A00; --sun:#FFB23A; --peach:#FFC891; --green:#2E8B57; --purple:#7A4FD0; --steel:#4A6FA5; --rose:#D0566F; --teal:#1F8A8A;
-  --sky1:#2F5FC8; --sky2:#7FA3E6; --sky3:#FFC891;
-  --glass:rgba(255,255,255,.62); --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(30,40,80,.08);
-  --r:22px;
+  --bg:#F5F5F7; --card:#fff; --text:#1D1D1F; --soft:#6E6E73; --line:rgba(60,60,67,.14);
+  --blue:#2F5FC8; --green:#248A3D;
+  --glass:rgba(245,245,247,.72); --pill:rgba(255,255,255,.66); --pill-line:rgba(255,255,255,.85);
+  --sky:linear-gradient(180deg,#D9E4FB 0%,#E9EDFB 42%,#FCEBDD 78%,#FFE1C4 100%);
+  --glow:radial-gradient(60% 70% at 78% 92%,rgba(255,178,92,.55),rgba(255,178,92,0) 70%);
+  --h1b:linear-gradient(90deg,#2F5FC8 0%,#7A4FD0 55%,#D9762B 100%);
+  --btn-bg:#000; --btn-fg:#fff; --btn-line:transparent;
+  --shot:0 2px 4px rgba(20,30,70,.06),0 22px 44px -14px rgba(20,30,80,.38);
+  --arrow:rgba(0,0,0,.06); --arrow-h:rgba(0,0,0,.11);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#000; --card:rgba(28,28,30,.82); --card-solid:#1C1C1E; --text:#F2F2F7; --soft:#A1A1A6; --line:rgba(235,235,245,.14);
-    --blue:#7FA3FF; --gold:#F2C14E; --green:#5CC98A; --purple:#B79CFF; --steel:#8FB0E0; --rose:#FF8FA6; --teal:#5FD0D0;
-    --sky1:#060B1E; --sky2:#26285A; --sky3:#6A4A78;
-    --glass:rgba(22,22,26,.6); --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 30px rgba(0,0,0,.35);
+    --bg:#000; --card:#1C1C1E; --text:#F5F5F7; --soft:#A1A1A6; --line:rgba(235,235,245,.16);
+    --blue:#8FB0FF; --green:#6FDC8C;
+    --glass:rgba(0,0,0,.66); --pill:rgba(255,255,255,.14); --pill-line:rgba(255,255,255,.26);
+    --sky:linear-gradient(180deg,#0A1130 0%,#171C46 45%,#33285A 80%,#4A2F57 100%);
+    --glow:radial-gradient(60% 70% at 78% 92%,rgba(255,150,80,.30),rgba(255,150,80,0) 70%);
+    --h1b:linear-gradient(90deg,#9DB8FF 0%,#C3A8FF 55%,#FFC891 100%);
+    --btn-bg:#fff; --btn-fg:#000; --btn-line:transparent;
+    --shot:0 22px 44px -16px rgba(0,0,0,.8);
+    --arrow:rgba(255,255,255,.12); --arrow-h:rgba(255,255,255,.2);
   }
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
 img{display:block;max-width:100%}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 svg.i{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:12px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* Glas-Leiste */
-nav{position:sticky;top:0;z-index:10;backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);background:var(--glass);border-bottom:.5px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:12px;height:56px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);font-size:17px}
-.brand .sub{font-weight:400;color:var(--soft)}
-.brand svg{width:30px;height:30px;border-radius:7px}
-nav ul{display:flex;gap:22px;list-style:none;margin-left:auto;font-size:15px}
-nav ul a{color:var(--text);opacity:.8}
-nav ul a:hover{opacity:1}
-@media (max-width:640px){nav ul{display:none}}
+.bar{position:sticky;top:0;z-index:10;background:var(--glass);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);font-weight:600;font-size:17px;letter-spacing:-.01em}
+.brand:hover{text-decoration:none}
+.brand svg{width:28px;height:28px;border-radius:7px}
+.get{font-size:14px;font-weight:600;color:#fff;background:var(--blue);padding:6px 15px;border-radius:999px}
+.get:hover{text-decoration:none;filter:brightness(1.08)}
+@media (prefers-color-scheme:dark){.get{color:#000}}
 
-/* Himmel oben */
-.hero{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 82%,var(--bg) 100%);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:0;align-items:end}
-.hero .wrap>div:first-child{padding-bottom:110px;align-self:center}
-.hero h1{font-size:clamp(38px,6vw,60px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:18px 0 16px}
-.hero p.lead{font-size:clamp(18px,2.2vw,21px);opacity:.95;max-width:30em}
-.badge{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:999px;background:rgba(255,255,255,.2);border:.5px solid rgba(255,255,255,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-weight:600}
-.cal{width:44px;height:46px;border-radius:10px;background:#fff;color:#1C1C1E;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.15);flex:none}
-.cal b{background:#E5484D;color:#fff;font-size:9px;letter-spacing:.08em;text-align:center;line-height:15px;font-weight:700}
-.cal span{flex:1;display:flex;align-items:center;justify-content:center}
-.cal span svg{width:20px;height:20px;color:var(--sun);stroke:#F0A020}
-a.badge{color:inherit;text-decoration:none}
-.badge small{display:block;font-weight:400;font-size:13px;opacity:.9}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.pills span{font-size:14px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.6);color:#1C1C1E;border:.5px solid rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.privat{display:flex;gap:12px;align-items:flex-start;margin-top:14px;max-width:30em;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.6);color:#1C1C1E;border:.5px solid rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:15px;line-height:1.4;text-decoration:none}
-.privat .i{width:22px;height:22px;flex-shrink:0;color:#248A3D;margin-top:1px}
-.privat u{text-decoration:none;color:#248A3D;font-weight:600;white-space:nowrap}
-@media (prefers-color-scheme:dark){.privat{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}.privat .i,.privat u{color:#7CE38B}}
-@media (prefers-color-scheme:dark){.pills span{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}}
-.devices{position:relative;justify-self:center;align-self:end;width:min(600px,100%);height:520px;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 66%,transparent 100%);mask-image:linear-gradient(180deg,#000 66%,transparent 100%)}
-.bezel{background:linear-gradient(145deg,#3a3a3f,#111);position:absolute}
-.duo{left:0;top:110px;width:80%;border-radius:30px;padding:8px}
-.duo img{border-radius:23px;width:100%;height:auto;aspect-ratio:1040/732;opacity:.98}
-.phone{right:0;top:0;width:46%;border-radius:40px;padding:8px;box-shadow:-18px 20px 40px rgba(10,20,60,.28)}
-.phone img{border-radius:33px;width:100%;height:auto;aspect-ratio:640/1391}
-.hero-icon{width:76px;height:76px;border-radius:18px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-@media (max-width:820px){
-  .hero .wrap{grid-template-columns:1fr;text-align:left;padding-top:36px}
-  .devices{height:min(94vw,520px)}
-  .hero .wrap>div:first-child{padding-bottom:8px}
-  .duo{top:min(20vw,110px)}
+/* Bühne oben */
+.hero{max-width:1200px;margin:20px auto 0;padding:0 20px}
+.stage{position:relative;overflow:hidden;border-radius:36px;background:var(--glow),var(--sky);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:16px;padding:0 0 0 64px;min-height:540px}
+.copy{padding:56px 0}
+.season{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--text);padding:7px 14px;border-radius:999px;background:var(--pill);border:.5px solid var(--pill-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);margin-bottom:22px}
+.season:hover{text-decoration:none}
+.season svg{width:16px;height:16px;color:#D9762B}
+@media (prefers-color-scheme:dark){.season svg{color:#FFC891}}
+h1{font-size:clamp(40px,4.7vw,58px);line-height:1.04;letter-spacing:-.03em;font-weight:700}
+h1 span{display:block;background:var(--h1b);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em;text-wrap:balance}
+.lead{font-size:clamp(19px,1.9vw,22px);line-height:1.38;color:var(--soft);margin:18px 0 30px;max-width:24em;letter-spacing:-.005em;text-wrap:balance}
+@media (prefers-color-scheme:dark){.lead{color:#C7C7CC}}
+.store{display:inline-flex;align-items:center;gap:12px;background:var(--btn-bg);color:var(--btn-fg);border-radius:14px;padding:10px 22px 11px 18px;line-height:1.1;box-shadow:0 8px 22px -10px rgba(0,0,0,.45)}
+.store:hover{text-decoration:none;filter:brightness(1.15)}
+@media (prefers-color-scheme:dark){.store:hover{filter:brightness(.92)}}
+.store svg{width:26px;height:26px;stroke-width:1.8}
+.store small{display:block;font-size:12px;font-weight:500;opacity:.85;letter-spacing:.01em}
+.store b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.facts{margin-top:16px;font-size:14px;font-weight:500;color:var(--soft);letter-spacing:.01em}
+@media (prefers-color-scheme:dark){.facts{color:#C7C7CC}}
+
+/* Bild von Sebastian: unten bündig an der Bühnenkante */
+.ich{position:relative;align-self:end;justify-self:center;width:min(470px,100%);margin:0}
+.ich .crop{aspect-ratio:1000/1007;overflow:hidden}
+.ich img{width:100%;height:auto;margin-top:-8%;-webkit-user-drag:none;user-select:none}
+.ich figcaption{position:absolute;left:0;right:0;bottom:20px;text-align:center}
+.ich figcaption span{display:inline-block;font-size:14px;font-weight:500;line-height:1.3;padding:7px 14px;border-radius:999px;background:var(--pill);color:var(--text);border:.5px solid var(--pill-line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);white-space:nowrap}
+
+@media (max-width:860px){
+  .hero{padding:0 12px;margin-top:12px}
+  .stage{grid-template-columns:1fr;padding:0;border-radius:30px;text-align:center;min-height:0;gap:0}
+  .copy{padding:40px 22px 26px}
+  .lead{margin:14px auto 26px}
+  .ich{width:min(380px,96%)}
+  .ich figcaption{bottom:14px}
+  .ich figcaption span{font-size:13px;padding:6px 12px}
 }
 
-section{padding:72px 0}
-.first{padding-top:64px}
-.eyebrow{font-size:15px;font-weight:600;color:var(--blue);margin-bottom:6px}
-h2{font-size:clamp(30px,4.2vw,42px);line-height:1.1;letter-spacing:-.015em;font-weight:700;margin-bottom:12px}
-.intro{color:var(--soft);font-size:19px;max-width:36em;margin-bottom:32px}
+/* Abschnitte */
+section{padding:96px 0 0}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;letter-spacing:-.025em;font-weight:700}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
 
-/* Kacheln wie in der App */
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.tile{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:var(--shadow);border:.5px solid var(--line)}
-.tile .lbl{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500;margin-bottom:6px}
-.tile .lbl svg{width:20px;height:20px}
-.tile h3{font-size:18px;font-weight:600;line-height:1.3;margin-bottom:4px}
-.tile p{color:var(--soft);font-size:16px}
-.c-blue{color:var(--blue)}.c-gold{color:var(--gold)}.c-green{color:var(--green)}.c-purple{color:var(--purple)}.c-steel{color:var(--steel)}.c-rose{color:var(--rose)}.c-teal{color:var(--teal)}
+/* Galerie */
+.rail{display:flex;gap:22px;list-style:none;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  --edge:max(20px,calc((100% - 1040px) / 2));padding:6px var(--edge) 48px;scroll-padding-inline:var(--edge);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail:focus-visible{outline-offset:-3px;border-radius:0}
+.rail li{flex:0 0 auto;width:clamp(250px,74vw,320px);scroll-snap-align:start}
+.rail img{width:100%;height:auto;aspect-ratio:700/1522;border-radius:32px;box-shadow:var(--shot);background:#2B2F6E;-webkit-user-drag:none;user-select:none}
+.nav{display:flex;gap:12px}
+.nav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--arrow);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.nav button:hover{background:var(--arrow-h)}
+.nav button:disabled{opacity:.35;cursor:default}
+.nav button svg{width:20px;height:20px;stroke-width:2.4}
+@media (hover:none) and (pointer:coarse),(max-width:860px){.nav{display:none}}
+@media (max-width:860px){.rail li{width:clamp(250px,74vw,320px)}.rail{gap:16px;padding-bottom:40px}}
 
-/* Versprechen */
-.promise{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.promise .tile{text-align:center}
-.promise svg{width:28px;height:28px;margin:0 auto 10px;color:var(--green)}
-@media (max-width:820px){.promise{grid-template-columns:1fr 1fr}}
+/* Drei Versprechen */
+.promise{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--card);border-radius:28px;border:.5px solid var(--line)}
+.promise li{padding:34px 30px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.promise li+li{border-left:.5px solid var(--line)}
+.promise svg{width:30px;height:30px;color:var(--green);margin-bottom:8px;stroke-width:1.8}
+.promise b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.promise p{font-size:15px;color:var(--soft)}
+.promise a{font-weight:500}
+@media (max-width:760px){
+  .promise{grid-template-columns:1fr}
+  .promise li{flex-direction:row;align-items:center;text-align:left;gap:16px;padding:18px 20px}
+  .promise li+li{border-left:0;border-top:.5px solid var(--line)}
+  .promise svg{margin:0;width:28px;height:28px}
+  .promise b{font-size:17px;display:block}
+}
 
-/* Fragen zum Aufklappen */
-.faq{max-width:760px}
-details{background:var(--card);border:.5px solid var(--line);border-radius:18px;margin-bottom:10px;box-shadow:var(--shadow)}
-summary{list-style:none;cursor:pointer;padding:16px 20px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:12px}
+/* Fragen zum Aufklappen – wie eine iOS-Liste */
+.faq{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px 40px;align-items:start}
+@media (max-width:860px){.faq{grid-template-columns:1fr}}
+.list{background:var(--card);border-radius:22px;border:.5px solid var(--line);overflow:hidden}
+details+details{border-top:.5px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font-weight:600;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:16px}
 summary::-webkit-details-marker{display:none}
-summary svg{color:var(--soft);transition:transform .2s;width:20px;height:20px}
+summary:focus-visible{outline-offset:-3px;border-radius:22px}
+summary svg{color:var(--soft);width:20px;height:20px}
 details[open] summary svg{transform:rotate(180deg)}
-details p{padding:0 20px 18px;color:var(--soft)}
+details p{padding:0 22px 20px;color:var(--soft);font-size:16px;margin-top:-4px}
 
-.contact{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;padding:13px 22px;border-radius:999px;font-weight:600}
-@media (prefers-color-scheme:dark){.btn{color:#0b1020}}
-
-footer{padding:36px 0 60px;color:var(--soft);font-size:14px;border-top:.5px solid var(--line)}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;justify-content:space-between}
-footer nav{all:unset;display:flex;flex-wrap:wrap;gap:8px 18px}
+/* Kontakt und Fuß */
+.contact{text-align:center;padding:72px 0 80px;font-size:19px;color:var(--soft);text-wrap:balance}
+.contact a{font-weight:600;white-space:nowrap}
+footer{border-top:.5px solid var(--line);padding:26px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
 footer a{color:var(--soft)}
 footer a:hover{color:var(--text)}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media (max-width:560px){footer .wrap{flex-direction:column-reverse;align-items:center;text-align:center;gap:14px}footer nav{flex-direction:column;align-items:center;gap:0}footer nav a{padding:7px 0}footer .sep{display:none}footer .made{display:block}}
 
-/* 6.36: Bild mit Sebastian statt Geräte */
-.ich{justify-self:center;align-self:center;width:min(640px,100%);margin:0}
-.ich.frei{align-self:end;width:min(500px,100%);position:relative;margin-bottom:-8px}
-.ich.frei img{border-radius:0;box-shadow:none}
-.ich.frei figcaption{position:absolute;left:0;right:0;bottom:82px;text-align:center}
-.ich.frei figcaption span{display:inline-block;font-size:15px;font-weight:500;line-height:1.3;white-space:nowrap;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.62);color:#1C1C1E;border:.5px solid rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-@media (max-width:820px){.ich.frei{width:min(380px,92%);margin-top:8px;margin-bottom:-20px}.ich.frei figcaption{bottom:38px;left:-16px;right:-16px}.ich.frei figcaption span{font-size:13px;padding:5px 12px}}
-@media (prefers-color-scheme:dark){.ich.frei figcaption span{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}}
-.ich img{width:100%;height:auto;border-radius:28px;box-shadow:0 24px 60px rgba(10,20,60,.28);-webkit-user-drag:none;user-select:none}
-@media (max-width:820px){.ich{width:min(420px,100%)}}
-
-/* 6.38: Kachelwand – echte Kacheln aus der App */
-.wand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px;align-items:start}
-.wand .col{display:flex;flex-direction:column;gap:44px}
-.k{margin:0}
-.k figcaption{font-size:15px;line-height:1.45;color:var(--soft);margin:0 4px 14px}
-.k .lbl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;letter-spacing:.01em;margin-bottom:4px}
-.k .lbl svg{width:16px;height:16px}
-.k b{display:block;color:var(--text);font-size:19px;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin-bottom:3px}
-.k img{width:100%;height:auto;-webkit-user-drag:none;user-select:none;filter:drop-shadow(0 1px 1px rgba(20,30,60,.05)) drop-shadow(0 12px 28px rgba(30,40,80,.10))}
-@media (prefers-color-scheme:dark){.k img{filter:none}}
-@media (max-width:900px){.wand{grid-template-columns:minmax(0,480px);justify-content:center}.wand .col+.col{margin-top:44px}}
-.mehr-t{font-size:22px;font-weight:700;letter-spacing:-.01em;margin:64px 0 16px}
-.mehr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;margin-bottom:28px}
-.mehr div{display:flex;gap:10px;align-items:flex-start}
-.mehr svg{width:22px;height:22px;margin-top:2px}
-.mehr p{font-size:15px;line-height:1.45;color:var(--soft)}
-.mehr p b{display:block;color:var(--text);font-weight:600;font-size:16px}
-@media (max-width:900px){.mehr{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.mehr{grid-template-columns:1fr}}
-.hint{font-size:14px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.rail{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -159,145 +162,91 @@ footer a:hover{color:var(--text)}
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5FC8"/><stop offset="1" stop-color="#FFC891"/></linearGradient>
     <symbol id="logo" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="url(#sky)"/><path d="M362 560A150 150 0 0 1 662 560Z" fill="#FFB23A"/><g stroke="#FFB23A" stroke-width="36" stroke-linecap="round"><path d="M512 344V290M373 394 338 353M651 394 685 353M307 493 255 477M717 493 769 477"/></g><path d="M290 560H734V640C734 760 650 840 512 840S290 760 290 640Z" fill="#fff"/><path d="M734 609C780 609 800 636 800 666C800 701 776 720 719 722" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"/><path d="M250 890H774" stroke="#fff" stroke-width="40" stroke-linecap="round"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
-    <symbol id="i-cloudsun" viewBox="0 0 24 24"><path d="M12 2v2M4.9 4.9l1.4 1.4M20 12h2M19.1 4.9l-1.4 1.4M15.9 13.1A4 4 0 1 0 8.2 10"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/></symbol>
-    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
-    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/><path d="M19 3v4M21 5h-4"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
-    <symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14M5 2h14M17 22v-4.2a2 2 0 0 0-.6-1.4L12 12l-4.4 4.4a2 2 0 0 0-.6 1.4V22M7 2v4.2a2 2 0 0 0 .6 1.4L12 12l4.4-4.4a2 2 0 0 0 .6-1.4V2"/></symbol>
-    <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8zM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
-    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5M9 18h6M10 22h4"/></symbol>
-    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M3 21c3 0 7-1 7-8V5c0-1.3-.8-2-2-2H4c-1.3 0-2 .7-2 2v6c0 1.3.7 2 2 2h3c0 4-2 6-4 6zM15 21c3 0 7-1 7-8V5c0-1.3-.8-2-2-2h-4c-1.3 0-2 .7-2 2v6c0 1.3.7 2 2 2h3c0 4-2 6-4 6z"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
-    <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
     <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
-    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.7 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.7 1.7-1.7h2c3 0 5.5-2.5 5.5-5.5C22 6 17.5 2 12 2Z"/></symbol>
-    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 7v7M9 11l3 3 3-3M10 18.5h4"/></symbol>
     <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1M6 2v2"/></symbol>
-    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7 4.5 3.3-1.7 5.2H9.2l-1.7-5.2zM12 2v5M21.5 9.5l-5 .8M17.9 20.1l-3.1-4.6M6.1 20.1l3.1-4.6M2.5 9.5l5 .8"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="i-swipe" viewBox="0 0 24 24"><path d="M18 8l4 4-4 4M2 12h20"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
   </defs>
 </svg>
 
-<nav aria-label="Hauptmenü">
+<header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Guten Morgen <span class="sub">– Dein Briefing</span></span></a>
-    <ul>
-      <li><a href="#funktionen">Funktionen</a></li>
-      <li><a href="#daten">Deine Daten</a></li>
-      <li><a href="#fragen">Fragen</a></li>
-      <li><a href="#kontakt">Kontakt</a></li>
-    </ul>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="wrap">
-    <div>
-      <a class="badge" href="https://apps.apple.com/de/app/id6837966216">
-        <div class="cal" aria-hidden="true"><b>NEU</b><span><svg class="i"><use href="#i-sun"/></svg></span></div>
-        <div>Jetzt im App Store<small>Kostenlos für iPhone</small></div>
-      </a>
-      <h1>Guten Morgen,<br>der Tag kann kommen.</h1>
-      <p class="lead">Starte jeden Tag mit einem Lächeln: dein persönliches Morgen-Briefing – was heute zählt, dazu etwas zum Staunen, Schmunzeln und Mitraten. Positiv und jeden Morgen anders. Schlechte Nachrichten findet man überall – gute muss man suchen. Hier warten sie schon auf dich.</p>
-      <div class="pills"><span>Kostenlos</span><span>Ohne Werbung</span><span>Ohne Konto</span></div>
-      <a class="privat" href="#daten"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><span><b>Alles bleibt auf deinem iPhone.</b> Kein Server, kein Tracking – was du machst, weiß nur dein iPhone. <u>Mehr dazu</u></span></a>
-    </div>
-    <figure class="ich frei">
-      <img src="bilder/ich-636.webp?v=20261211d" width="1000" height="1377" alt="Sebastian Wedell, Entwickler der App aus Niedersachsen, mit Guten Morgen auf dem iPhone" draggable="false">
-      <figcaption><span>Sebastian Wedell, Entwickler aus Niedersachsen</span></figcaption>
-    </figure>
-  
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Guten Morgen</a>
+    <a class="get" href="https://apps.apple.com/de/app/id6837966216">Laden</a>
   </div>
 </header>
 
-<main>
-<section class="first">
+<main id="top">
+<div class="hero">
+  <div class="stage">
+    <div class="copy">
+      <a class="season" href="https://apps.apple.com/de/app/id6837966216?eventid=6839296474"><svg class="i" aria-hidden="true"><use href="#i-gift"/></svg>Im Advent: jeden Morgen ein Türchen&nbsp;›</a>
+      <h1>Guten Morgen,<span>der Tag kann kommen.</span></h1>
+      <p class="lead">Was heute zählt – und etwas zum Lächeln.</p>
+      <a class="store" href="https://apps.apple.com/de/app/id6837966216"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span><small>Laden im</small><b>App Store</b></span></a>
+      <p class="facts">Kostenlos · Ohne Werbung · Ohne Konto</p>
+    </div>
+    <figure class="ich">
+      <div class="crop"><img src="bilder/ich-636.webp?v=20261218" width="1000" height="1377" alt="Sebastian Wedell, Entwickler der App aus Niedersachsen, mit Guten Morgen auf dem iPhone" draggable="false" fetchpriority="high"></div>
+      <figcaption><span>Sebastian Wedell, Entwickler aus Niedersachsen</span></figcaption>
+    </figure>
+  </div>
+</div>
+
+<section aria-labelledby="t-blick">
+  <div class="wrap head">
+    <h2 id="t-blick">So beginnt dein Tag.</h2>
+    <div class="nav" aria-label="Bilder blättern" role="group">
+      <button type="button" id="zurueck" aria-label="Vorheriges Bild" aria-controls="rail"><svg class="i" aria-hidden="true"><use href="#i-left"/></svg></button>
+      <button type="button" id="weiter" aria-label="Nächstes Bild" aria-controls="rail"><svg class="i" aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+  </div>
+  <ul class="rail" id="rail" tabindex="0" aria-label="Bildschirmfotos der App, waagerecht blättern">
+    <li><img src="bilder/as638-02-blick.webp?v=20261218" width="700" height="1522" decoding="async" draggable="false" alt="Dein Tag auf einen Blick: Termine und Wetter in einem ruhigen Satz"></li>
+    <li><img src="bilder/as638-03-abheute.webp?v=20261218" width="700" height="1522" decoding="async" draggable="false" alt="Was ab heute gilt: was sich am 1. Januar für alle ändert"></li>
+    <li><img src="bilder/as638-04-privat.webp?v=20261218" width="700" height="1522" loading="lazy" decoding="async" draggable="false" alt="Privat bleibt privat: ohne Konto, ohne eigenen Server"></li>
+    <li><img src="bilder/as638-05-rechtzeitig.webp?v=20261218" width="700" height="1522" loading="lazy" decoding="async" draggable="false" alt="Rechtzeitig los, ganz entspannt: mit Fahrzeit auf dem Sperrbildschirm"></li>
+    <li><img src="bilder/as638-06-raetsel.webp?v=20261218" width="700" height="1522" loading="lazy" decoding="async" draggable="false" alt="Vier Rätsel zum ersten Kaffee, neu dabei: Was gehört zusammen?"></li>
+    <li><img src="bilder/as638-07-weisstdunoch.webp?v=20261218" width="700" height="1522" loading="lazy" decoding="async" draggable="false" alt="Weißt du noch? Kult von damals – und wie alt du damals warst"></li>
+    <li><img src="bilder/as638-08-verein.webp?v=20261218" width="700" height="1522" loading="lazy" decoding="async" draggable="false" alt="Dein Verein live dabei: Live-Stand und dein Platz in der Tabelle"></li>
+    <li><img src="bilder/as638-09-hunderunde.webp?v=20261218" width="700" height="1522" loading="lazy" decoding="async" draggable="false" alt="Hunderunde zur schönsten Zeit: für deinen Hund, passend zum Wetter"></li>
+    <li><img src="bilder/as638-10-abend.webp?v=20261218" width="700" height="1522" loading="lazy" decoding="async" draggable="false" alt="Dein Abend unter Sternen: ein stiller Rückblick auf Tag und Woche"></li>
+  </ul>
+</section>
+
+<section style="padding-top:40px" aria-label="Unsere Versprechen">
   <div class="wrap">
-    <p class="eyebrow">Warum Guten Morgen</p>
-    <h2>Ein besserer Start in den Tag.</h2>
-    <p class="intro">Viele Apps wollen morgens deine Aufmerksamkeit. Guten Morgen will nur eins: dass du gut in den Tag kommst.</p>
-    <div class="grid">
-      <div class="tile"><div class="lbl c-green"><svg class="i"><use href="#i-heart"/></svg>Positiv</div><h3>Gute Laune statt Nachrichtenflut</h3><p>Nur, was dir hilft – und Meldungen, die gute Laune machen. Keine Schlagzeilen, die den Kaffee kalt werden lassen.</p></div>
-      <div class="tile"><div class="lbl c-blue"><svg class="i"><use href="#i-text"/></svg>Klar</div><h3>Alles auf einen Blick</h3><p>Termine, freie Tage, das Wetter und ein Satz, der deinen Tag zusammenfasst. Lesen statt suchen – auch halb wach.</p></div>
-      <div class="tile"><div class="lbl c-gold"><svg class="i"><use href="#i-sun"/></svg>Jeden Tag neu</div><h3>Nichts wiederholt sich</h3><p>Zitate, Rätsel und Überraschungen wechseln täglich und wiederholen sich zwei Jahre lang nicht.</p></div>
+    <ul class="promise">
+      <li><svg class="i" aria-hidden="true"><use href="#i-coffee"/></svg><div><b>Kostenlos</b><p>Aus Freude am guten Morgen.</p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-ban"/></svg><div><b>Ohne Werbung</b><p>Nirgends. Nie.</p></div></li>
+      <li><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg><div><b>Alles bleibt auf deinem iPhone</b><p>Kein Konto, kein Tracking. <a href="https://gutenmorgenapp.github.io/guten-morgen/">Datenschutz&nbsp;›</a></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="t-fragen">
+  <div class="wrap faq">
+    <h2 id="t-fragen">Häufige Fragen.</h2>
+    <div class="list">
+      <details><summary>Wie richte ich das Widget ein?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><p>Auf dem Home-Bildschirm lange drücken, „Bearbeiten“ › „Widget hinzufügen“ tippen und „Guten Morgen“ wählen.</p></details>
+      <details><summary>Wie blende ich Kacheln aus oder verschiebe sie?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><p>Lange auf eine Kachel drücken: Minus blendet sie aus, Plus holt sie zurück, Ziehen verschiebt sie.</p></details>
+      <details><summary>Wie stelle ich die Morgen-Mitteilung ein?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><p>Zahnrad › „Dein Briefing“: Uhrzeit wählen und unter „Mitteilungen“ ein- oder ausschalten.</p></details>
+      <details><summary>Kann ich Siri nutzen?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><p>Ja: „Hey Siri, mein Guten Morgen“ – Siri liest dir dein Briefing vor.</p></details>
+      <details><summary>Warum sehe ich keine Termine oder Geburtstage?<svg class="i" aria-hidden="true"><use href="#i-down"/></svg></summary><p>Erlaube den Zugriff in den iPhone-Einstellungen unter Apps › Guten Morgen › Kalender und Kontakte.</p></details>
     </div>
   </div>
 </section>
 
-<section id="funktionen" style="padding-top:20px">
-  <div class="wrap">
-    <p class="eyebrow">Funktionen</p>
-    <h2>Was die App kann.</h2>
-    <p class="intro">Echte Kacheln aus der App. Alles ist von Anfang an da – du entscheidest, was du siehst.</p>
-    <div class="wand">
-      <div class="col"><figure class="k"><figcaption><span class="lbl c-blue"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Ab heute gilt</span><b>Was sich ändert.</b>Am 1. Januar steht oben, was ab heute für alle gilt, mit dem bisherigen Wert und der Quelle.</figcaption><img src="bilder/k-abheute.webp?v=20261217" width="900" height="259" loading="lazy" decoding="async" draggable="false" alt="Kachel Ab heute gilt mit dem neuen Mindestlohn"></figure><figure class="k"><figcaption><span class="lbl c-purple"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Heute auf einen Blick</span><b>Dein Tag in einem Satz.</b>Wetter und Termine zusammengebracht, darunter das Tagesband mit Sonne, Regen und deinen Terminen.</figcaption><img src="bilder/k-blick.webp?v=20261217" width="900" height="402" loading="lazy" decoding="async" draggable="false" alt="Kachel Heute auf einen Blick mit Satz zum Tag und Tagesband"></figure><figure class="k"><figcaption><span class="lbl c-blue"><svg class="i" aria-hidden="true"><use href="#i-cloudsun"/></svg>Wetter, das mitdenkt</span><b>Was du anziehst – und wann die Hunderunde am schönsten ist.</b>Gefühlte Temperatur, Kleidungstipp und die beste Zeit für draußen.</figcaption><img src="bilder/k-wetter.webp?v=20261217" width="900" height="888" loading="lazy" decoding="async" draggable="false" alt="Kachel Wetter und Kleidung mit gefühlter Temperatur, Jacke, Schirm und Hunderunde"></figure><figure class="k"><figcaption><span class="lbl c-purple"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Hell oder dunkel</span><b>Abends gern dunkel.</b>Hell, dunkel oder wie das iPhone – ab 19 Uhr zeigt die App „Morgen auf einen Blick“.</figcaption><img src="bilder/k-dunkel.webp?v=20261217" width="900" height="396" loading="lazy" decoding="async" draggable="false" alt="Heute auf einen Blick im dunklen Erscheinungsbild"></figure><figure class="k"><figcaption><span class="lbl c-gold"><svg class="i" aria-hidden="true"><use href="#i-smile"/></svg>Zum Schmunzeln</span><b>Ein Lächeln zum Kaffee.</b>Wahre, nachgeprüfte Geschichten oder ein Witz.</figcaption><img src="bilder/k-schmunzeln.webp?v=20261217" width="900" height="210" loading="lazy" decoding="async" draggable="false" alt="Kachel Zum Schmunzeln mit einem Witz"></figure></div>
-      <div class="col"><figure class="k"><figcaption><span class="lbl c-green"><svg class="i" aria-hidden="true"><use href="#i-ball"/></svg>Fußball</span><b>Dein Verein live dabei.</b>Spielstand, Torschützen und Tabelle auf einem Spielfeld aus Glas.</figcaption><img src="bilder/k-fussball.webp?v=20261217" width="900" height="1013" loading="lazy" decoding="async" draggable="false" alt="Fußball-Kachel mit Spielfeld, Live-Stand, Torschützen und Tabelle"></figure><figure class="k"><figcaption><span class="lbl c-rose"><svg class="i" aria-hidden="true"><use href="#i-music"/></svg>Weißt du noch?</span><b>Kult von damals.</b>Werbespots, Serien und Hits von früher – und wie alt du damals warst.</figcaption><img src="bilder/k-weisstdunoch.webp?v=20261217" width="900" height="645" loading="lazy" decoding="async" draggable="false" alt="Kachel Weißt du noch? mit einem Werbespot von 1985"></figure><figure class="k"><figcaption><span class="lbl c-steel"><svg class="i" aria-hidden="true"><use href="#i-hourglass"/></svg>Countdowns und Tageslicht</span><b>Bald ist Wochenende.</b>Wie weit es bis zum Wochenende ist, dazu dein Tageslicht übers Jahr.</figcaption><img src="bilder/k-countdowns.webp?v=20261217" width="900" height="785" loading="lazy" decoding="async" draggable="false" alt="Kacheln Wochenende und Tageslicht"></figure></div>
-      <div class="col"><figure class="k"><figcaption><span class="lbl c-rose"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Dein Tag und deine Woche</span><b>Termine, die mitdenken.</b>Aus dem iPhone-Kalender, die Woche als Glasleiste darunter.</figcaption><img src="bilder/k-woche.webp?v=20261217" width="900" height="738" loading="lazy" decoding="async" draggable="false" alt="Kalender-Kachel mit Termin und Wochenleiste"></figure><figure class="k"><figcaption><span class="lbl c-blue"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg>Kälte &amp; Hitze heute</span><b>Wo friert die Welt, wo glüht sie?</b>Jeden Tag der kälteste und der heißeste Ort der Erde, auf einer Weltkarte aus Glas.</figcaption><img src="bilder/k-erde.webp?v=20261217" width="900" height="641" loading="lazy" decoding="async" draggable="false" alt="Kachel Kälte und Hitze heute mit Weltkarte"></figure><figure class="k"><figcaption><span class="lbl c-gold"><svg class="i" aria-hidden="true"><use href="#i-bulb"/></svg>Morgenrätsel</span><b>Jeden Morgen neu zum Mitraten.</b>Rate mal, Sonnenweg, Stadt, Land, Fluss oder Was gehört zusammen?</figcaption><img src="bilder/k-raetsel.webp?v=20261217" width="900" height="1216" loading="lazy" decoding="async" draggable="false" alt="Die vier Morgenrätsel, geöffnet Was gehört zusammen? mit 16 Wörtern"></figure><figure class="k"><figcaption><span class="lbl c-purple"><svg class="i" aria-hidden="true"><use href="#i-text"/></svg>Wort des Tages</span><b>Klüger in zehn Sekunden.</b>Jeden Tag ein kurioses Wort mit Erklärung.</figcaption><img src="bilder/k-wort.webp?v=20261217" width="900" height="392" loading="lazy" decoding="async" draggable="false" alt="Kachel Wort des Tages"></figure></div>
-    </div>
-    <h3 class="mehr-t">Und außerdem</h3>
-    <div class="mehr"><div><svg class="i c-green" aria-hidden="true"><use href="#i-sun"/></svg><p><b>Gute Nachrichten</b>Bis zu drei erfreuliche Meldungen am Tag, sorgfältig geprüft.</p></div><div><svg class="i c-steel" aria-hidden="true"><use href="#i-bulb"/></svg><p><b>Gute Zahlen</b>Eine Zahl zum Staunen und eine erfreuliche aus der amtlichen Statistik.</p></div><div><svg class="i c-gold" aria-hidden="true"><use href="#i-sprout"/></svg><p><b>Saison und Natur</b>Was gerade reif ist, dazu Natur, Garten und Kochideen.</p></div><div><svg class="i c-teal" aria-hidden="true"><use href="#i-quote"/></svg><p><b>Wissen und Zitat</b>Wissen zur Jahreszeit, ein Zitat und „Heute vor … Jahren“.</p></div><div><svg class="i c-purple" aria-hidden="true"><use href="#i-moon"/></svg><p><b>Dein Abend unter Sternen</b>Ab 19 Uhr ein Blick zurück, sonntags deine Woche im Rückblick.</p></div><div><svg class="i c-purple" aria-hidden="true"><use href="#i-pin"/></svg><p><b>Was ist los am Wochenende?</b>Ab Freitagmittag Ausflugsideen aus deiner Umgebung.</p></div><div><svg class="i c-rose" aria-hidden="true"><use href="#i-gift"/></svg><p><b>Advent und Geburtstag</b>Ein Türchen an jedem Dezembermorgen, Geburtstage aus deinen Kontakten. <a href="https://apps.apple.com/de/app/id6837966216?eventid=6839296474">Adventskalender&nbsp;›</a></p></div><div><svg class="i c-blue" aria-hidden="true"><use href="#i-palette"/></svg><p><b>So, wie du es magst</b>Widgets, Morgen-Mitteilung und Siri – und jede Kachel ein- oder ausblendbar.</p></div></div>
-    <p class="hint">Echte Bildschirmfotos mit Beispieldaten – die Inhalte wechseln jeden Tag.</p>
-  </div>
-</section>
-
-<section id="daten" style="padding-top:20px">
-  <div class="wrap">
-    <p class="eyebrow">Deine Daten</p>
-    <h2>Alles bleibt auf deinem iPhone.</h2>
-    <p class="intro">Kein Konto, keine Anmeldung, keine Werbung, kein Tracking – und kein eigener Server. Was du in Guten Morgen machst, weiß nur dein iPhone.</p>
-    <div class="grid">
-      <div class="tile"><div class="lbl c-green"><svg class="i"><use href="#i-lock"/></svg>Bleibt bei dir</div><h3>Nur auf deinem iPhone</h3><p>Termine, Kontakte und Geburtstage, deine Lieblinge und Reaktionen, deine Einstellungen – und sogar dein Jahresrückblick. Er wird auf dem iPhone berechnet und geht nirgendwohin.</p></div>
-      <div class="tile"><div class="lbl c-blue"><svg class="i"><use href="#i-cloudsun"/></svg>Nur das Nötigste</div><h3>Nur grob, nur wenn nötig</h3><p>Fürs Wetter und für Ausflugsideen geht nur dein ungefährer Ort hinaus, auf etwa einen Kilometer gerundet. Für die Fahrzeit zu einem Termin dazu nur der Zielpunkt und die Abfahrtszeit – nie Titel oder Teilnehmer. Für die Regionalnachrichten nur dein Bundesland.</p></div>
-      <div class="tile"><div class="lbl c-gold"><svg class="i"><use href="#i-user"/></svg>Du entscheidest</div><h3>Freigaben nach deinem Willen</h3><p>Kalender, Kontakte und Standort nur mit deiner Erlaubnis. Was du nicht freigibst, bleibt zu – die App läuft trotzdem.</p></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:20px">
-  <div class="wrap promise">
-    <div class="tile"><svg class="i"><use href="#i-ban"/></svg><h3>Keine Werbung</h3><p>Nirgends. Nie.</p></div>
-    <div class="tile"><svg class="i"><use href="#i-user"/></svg><h3>Kein Konto</h3><p>Öffnen und loslegen.</p></div>
-    <div class="tile"><svg class="i"><use href="#i-lock"/></svg><h3>Kein Tracking</h3><p>Deine Daten bleiben auf dem iPhone.</p></div>
-    <div class="tile"><svg class="i"><use href="#i-coffee"/></svg><h3>Kostenlos</h3><p>Aus Freude am guten Morgen.</p></div>
-  </div>
-</section>
-
-<section id="fragen" style="padding-top:20px">
-  <div class="wrap">
-    <p class="eyebrow">Fragen</p>
-    <h2>Häufige Fragen.</h2>
-    <p class="intro">Die ausführliche Anleitung steckt auch in der App: Zahnrad › „So funktioniert’s“.</p>
-    <div class="faq">
-      <details><summary>Wo bekomme ich die App?<svg class="i"><use href="#i-down"/></svg></summary><p>Jetzt kostenlos im App Store: <a href="https://apps.apple.com/de/app/id6837966216">Guten Morgen – Dein Briefing</a>. Im Advent wartet dort auch der Adventskalender „<a href="https://apps.apple.com/de/app/id6837966216?eventid=6839296474">Jeden Morgen ein Türchen</a>“.</p></details>
-      <details><summary>Wie richte ich das Widget ein?<svg class="i"><use href="#i-down"/></svg></summary><p>Auf dem Home-Bildschirm lange auf eine freie Stelle drücken, oben links „Bearbeiten“ und dann „Widget hinzufügen“ tippen, „Guten Morgen“ suchen und eine Größe wählen.</p></details>
-      <details><summary>Wie blende ich Kacheln aus oder verschiebe sie?<svg class="i"><use href="#i-down"/></svg></summary><p>Lange auf eine Kachel drücken. Mit dem Minus blendest du sie aus, mit dem Plus oben holst du sie zurück. Halten und ziehen verschiebt sie.</p></details>
-      <details><summary>Wie stelle ich die Morgen-Mitteilung ein?<svg class="i"><use href="#i-down"/></svg></summary><p>Zahnrad › „Dein Briefing“: Mit „Montag bis Freitag ab“ und „Samstag und Sonntag ab“ legst du fest, ab wann dein Briefing bereitsteht. Unter „Mitteilungen“ schaltest du die Mitteilung ein oder aus. Sie fasst deinen Tag schon in einem Satz zusammen.</p></details>
-      <details><summary>Kann ich Siri nutzen?<svg class="i"><use href="#i-down"/></svg></summary><p>Ja: „Hey Siri, mein Guten Morgen“ – Siri liest dein Briefing vor, ohne dass du die App öffnest: Satz des Tages, Wetter, nächster Termin mit Abfahrtszeit. „Hey Siri, öffne Guten Morgen“ öffnet die App, und in der Kurzbefehle-App kannst du eine Automation anlegen, die das Briefing nach dem Wecker öffnet.</p></details>
-      <details><summary>Warum sehe ich keine Termine oder Geburtstage?<svg class="i"><use href="#i-down"/></svg></summary><p>Die App braucht dafür deine Freigabe. In den iPhone-Einstellungen unter Apps › Guten Morgen kannst du Kalender und Kontakte erlauben.</p></details>
-      <details><summary>Kostet die App etwas oder sammelt sie Daten?<svg class="i"><use href="#i-down"/></svg></summary><p>Nein. Kostenlos, ohne Werbung, ohne Konto und ohne Tracking. Deine Daten bleiben auf deinem iPhone – Details in der <a href="https://gutenmorgenapp.github.io/guten-morgen/">Datenschutzerklärung</a>.</p></details>
-    </div>
-  </div>
-</section>
-
-<section id="kontakt" style="padding-top:20px">
-  <div class="wrap">
-    <div class="tile contact">
-      <div><p class="eyebrow">Kontakt</p><h2 style="margin-bottom:6px">Ideen, Lob oder ein Fehler?</h2><p style="color:var(--soft)">In der App geht es am schnellsten: ganz unten aufs Herz tippen. Oder einfach eine Mail schreiben.</p></div>
-      <a class="btn" href="mailto:gutenmorgenapp@icloud.com?subject=Guten%20Morgen%20App"><svg class="i"><use href="#i-mail"/></svg>Mail schreiben</a>
-    </div>
-  </div>
-</section>
+<p class="contact wrap">Ideen, Lob oder ein Fehler? <a href="mailto:gutenmorgenapp@icloud.com?subject=Guten%20Morgen%20App">gutenmorgenapp@icloud.com</a></p>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Sebastian Wedell · Mit Freude in Niedersachsen gemacht.</span>
+    <span>© 2026 Sebastian Wedell<span class="sep"> · </span><span class="made">Mit Freude in Niedersachsen gemacht.</span></span>
     <nav aria-label="Rechtliches">
       <a href="impressum.html">Über dieses Projekt</a>
       <a href="impressum.html#quellen">Urheberrecht und Quellen</a>
@@ -314,6 +263,18 @@ addEventListener('load',function(){
   if(neu&&location.hash){history.replaceState(null,'',location.pathname+location.search);}
   if(neu||!location.hash){window.scrollTo({top:0,left:0,behavior:'instant'});}
 });
+/* Galerie: Pfeile blättern um ein Bild */
+(function(){
+  var r=document.getElementById('rail'),z=document.getElementById('zurueck'),w=document.getElementById('weiter');
+  if(!r||!z||!w)return;
+  function schritt(){var li=r.querySelector('li');return li?li.getBoundingClientRect().width+parseFloat(getComputedStyle(r).columnGap||22):320;}
+  function stand(){z.disabled=r.scrollLeft<4;w.disabled=r.scrollLeft+r.clientWidth>=r.scrollWidth-4;}
+  z.addEventListener('click',function(){r.scrollBy({left:-schritt()});});
+  w.addEventListener('click',function(){r.scrollBy({left:schritt()});});
+  r.addEventListener('scroll',stand,{passive:true});
+  addEventListener('resize',stand);
+  stand();
+})();
 </script>
 </body>
 </html>
