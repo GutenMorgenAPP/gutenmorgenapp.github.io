@@ -144,7 +144,14 @@ details[open] summary svg{transform:rotate(180deg)}
 details p{padding:0 22px 20px;color:var(--soft);font-size:16px;margin-top:-4px}
 
 /* Kontakt und Fuß */
-.contact{text-align:center;padding:72px 0 80px;font-size:19px;color:var(--soft);text-wrap:balance}
+.contact{text-align:center;padding:72px 0 80px;color:var(--soft)}
+.contact p{font-size:19px;margin:0 0 18px;text-wrap:balance}
+.mailbtn{display:inline-flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:#fff;background:var(--blue);border-radius:999px;padding:13px 28px;min-height:48px;box-shadow:0 10px 24px -12px rgba(47,95,200,.7)}
+@media (prefers-color-scheme:dark){.mailbtn{color:#000;box-shadow:none}}
+.mailbtn:hover{text-decoration:none;filter:brightness(1.08)}
+.mailbtn svg{width:20px;height:20px}
+.contact small{display:block;margin-top:14px;font-size:13px}
+.contact small a{color:var(--soft)}
 .contact a{font-weight:600;white-space:nowrap}
 footer{border-top:.5px solid var(--line);padding:26px 0 calc(40px + env(safe-area-inset-bottom));font-size:13px;color:var(--soft)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
@@ -162,7 +169,7 @@ footer a:hover{color:var(--text)}
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F5FC8"/><stop offset="1" stop-color="#FFC891"/></linearGradient>
     <symbol id="logo" viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="230" fill="url(#sky)"/><path d="M362 560A150 150 0 0 1 662 560Z" fill="#FFB23A"/><g stroke="#FFB23A" stroke-width="36" stroke-linecap="round"><path d="M512 344V290M373 394 338 353M651 394 685 353M307 493 255 477M717 493 769 477"/></g><path d="M290 560H734V640C734 760 650 840 512 840S290 760 290 640Z" fill="#fff"/><path d="M734 609C780 609 800 636 800 666C800 701 776 720 719 722" fill="none" stroke="#fff" stroke-width="40" stroke-linecap="round"/><path d="M250 890H774" stroke="#fff" stroke-width="40" stroke-linecap="round"/></symbol>
-    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
@@ -240,7 +247,7 @@ footer a:hover{color:var(--text)}
   </div>
 </section>
 
-<p class="contact wrap">Ideen, Lob oder ein Fehler? <a href="mailto:gutenmorgenapp@icloud.com?subject=Guten%20Morgen%20App">gutenmorgenapp@icloud.com</a></p>
+<div class="contact wrap"><p>Ideen, Lob oder ein Fehler?</p><a class="mailbtn" href="mailto:gutenmorgenapp@icloud.com?subject=Guten%20Morgen%20App"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Schreib mir</a><small><a href="mailto:gutenmorgenapp@icloud.com?subject=Guten%20Morgen%20App">gutenmorgenapp@icloud.com</a></small></div>
 </main>
 
 <footer>
